@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CTABar from '../components/CTABar.astro';
+import { shop } from '../data/shop';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 샵 헤더·푸터 없이 단독 페이지로 표시 (예: 쇼츠 앱 소개) */
+  bare?: boolean;
+}
+
+const { title, description = shop.description, bare = false } = Astro.props;
+const fullTitle = title ? `${title} | ${shop.name}` : `${shop.name} – ${shop.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: shop.name,
+  alternateName: shop.nameEn,
+  description: shop.description,
+  telephone: shop.phone,
+  url: Astro.site?.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '초월읍 신월길 27',
+    addressLocality: '광주시',
+    addressRegion: '경기도',
+    addressCountry: 'KR',
+  },
+  sameAs: [shop.instagram],
+};
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={shop.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <!-- TODO: og:image (1200x630 대표 사진) -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    {!bare && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    {!bare && <Header />}
+    <main>
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    {!bare && <CTABar />}
+  </body>
+</html>

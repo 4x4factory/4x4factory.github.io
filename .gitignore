@@ -46,3 +46,14 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# astro
+/dist
+/.astro
+.env
+.env.*
+!.env.example
+
+# gas
+/gas/dist
+.clasprc.json

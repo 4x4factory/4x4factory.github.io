@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { shop, telHref } from '../data/shop';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">{shop.nameEn}</p>
+      <h1 class="hero__title">
+        랭글러와 4WD,<br />
+        구조를 아는 곳에서 정비하세요.
+      </h1>
+      <p class="hero__lead">{shop.description}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={telHref}>📞 {shop.phone}</a>
+        <a class="btn btn--ghost" href="#services">서비스 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice" role="note">
+    <div class="container notice__inner">
+      <strong>방문 전 확인</strong>
+      <span>{shop.notice}</span>
+    </div>
+  </div>
+
+  <section id="services" class="section">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h2 class="section-title">정비 & 튜닝</h2>
+      <ul class="cards">
+        {
+          shop.services.map((s, i) => (
+            <li class="card">
+              <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card__title">{s.title}</h3>
+              <p class="card__desc">{s.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="hours" class="section section--muted">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Hours</p>
+        <h2 class="section-title">영업시간</h2>
+        <p class="muted">영업시간과 휴무는 작업 일정에 따라 바뀔 수 있습니다.</p>
+      </div>
+      <dl class="hours">
+        {
+          shop.hours.map((h) => (
+            <div class="hours__row">
+              <dt>{h.days}</dt>
+              <dd>{h.hours}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="location" class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Location</p>
+        <h2 class="section-title">오시는 길</h2>
+        <p class="address">{shop.address}</p>
+        <div class="map-links">
+          <a class="btn btn--primary" href={shop.naverMap} target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn map-links__alt" href={shop.kakaoMap} target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </div>
+      <div class="contact">
+        <p class="muted">예약·상담</p>
+        <a class="contact__phone" href={telHref}>{shop.phone}</a>
+        <p class="muted">홈페이지 예약 요청은 곧 열립니다.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgb(224 138 30 / 0.22), transparent 60%),
+      var(--c-dark);
+    color: #fff;
+    padding-block: var(--sp-24);
+  }
+  .hero__title {
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    margin-top: var(--sp-4);
+  }
+  .hero__lead {
+    max-width: 36rem;
+    margin-top: var(--sp-6);
+    font-size: var(--fs-lg);
+    color: #c9cbd0;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-8);
+  }
+  .hero .eyebrow {
+    color: var(--c-accent);
+  }
+
+  .notice {
+    background: var(--c-accent-soft);
+    border-bottom: 1px solid #f3dcbc;
+    font-size: var(--fs-sm);
+  }
+  .notice__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    padding-block: var(--sp-4);
+  }
+  .notice strong {
+    color: var(--c-accent-strong);
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-8) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--sp-4);
+  }
+  .card {
+    padding: var(--sp-6);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  .card__num {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--c-accent);
+  }
+  .card__title {
+    font-size: var(--fs-lg);
+    margin-top: var(--sp-2);
+  }
+  .card__desc {
+    margin-top: var(--sp-2);
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-12);
+    align-items: start;
+  }
+  .muted {
+    color: var(--c-text-muted);
+    margin-top: var(--sp-3);
+  }
+
+  .hours {
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: var(--sp-2) var(--sp-6);
+  }
+  .hours__row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--sp-4);
+  }
+  .hours__row + .hours__row {
+    border-top: 1px solid var(--c-border);
+  }
+  .hours dt {
+    font-weight: 700;
+  }
+  .hours dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .address {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+  }
+  .map-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+  }
+  .map-links__alt {
+    background: var(--c-surface);
+  }
+  .contact {
+    padding: var(--sp-8);
+    border-radius: var(--radius);
+    background: var(--c-surface);
+  }
+  .contact .muted:first-child {
+    margin-top: 0;
+  }
+  .contact__phone {
+    display: block;
+    margin-top: var(--sp-2);
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding-block: var(--sp-16);
+    }
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+    }
+  }
+</style>

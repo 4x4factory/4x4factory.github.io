@@ -1,0 +1,82 @@
+---
+import { shop, telHref } from '../data/shop';
+
+const links = [
+  { href: '/#services', label: '서비스' },
+  { href: '/#hours', label: '영업시간' },
+  { href: '/#location', label: '오시는 길' },
+] as const;
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="/" aria-label={`${shop.name} 홈`}>
+      <span class="logo__mark" aria-hidden="true">4×4</span>
+      <span class="logo__text">{shop.name}</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="btn btn--primary nav__cta" href={telHref}>전화 예약</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(255 255 255 / 0.9);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: var(--fs-lg);
+  }
+  .logo__mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--c-dark);
+    color: var(--c-accent);
+    font-size: var(--fs-sm);
+    letter-spacing: -0.04em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+  .nav a:not(.btn) {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--c-text-muted);
+  }
+  .nav a:not(.btn):hover {
+    color: var(--c-text);
+  }
+  .nav__cta {
+    min-height: 40px;
+    padding: 0 var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 767px) {
+    .nav {
+      display: none;
+    }
+  }
+</style>

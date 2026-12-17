@@ -1,0 +1,63 @@
+---
+import { shop, telHref } from '../data/shop';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__name">{shop.name} <span>{shop.nameEn}</span></p>
+      <p>{shop.address}</p>
+      <p><a href={telHref}>{shop.phone}</a></p>
+      <!-- TODO: 대표자, 사업자등록번호 -->
+    </div>
+    <nav class="footer__links" aria-label="기타 링크">
+      <a href={shop.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href="/shorts/">4x4factory Shorts</a>
+    </nav>
+  </div>
+  <div class="container footer__copy">© {year} {shop.nameEn}</div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-dark);
+    color: #b9bbc0;
+    font-size: var(--fs-sm);
+    padding-block: var(--sp-12) var(--sp-8);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-8);
+  }
+  .footer__name {
+    color: #fff;
+    font-weight: 800;
+    font-size: var(--fs-lg);
+    margin-bottom: var(--sp-2);
+  }
+  .footer__name span {
+    color: var(--c-accent);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    margin-left: var(--sp-1);
+  }
+  .footer__links {
+    display: flex;
+    gap: var(--sp-6);
+  }
+  .footer a {
+    text-decoration: none;
+  }
+  .footer a:hover {
+    color: #fff;
+  }
+  .footer__copy {
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-6);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    color: #7c7f86;
+  }
+</style>
