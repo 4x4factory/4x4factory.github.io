@@ -3,8 +3,8 @@ import { telHref } from '../data/shop';
 ---
 
 <div class="cta-bar" role="region" aria-label="빠른 연락">
-  <a class="btn btn--primary" href={telHref}>전화하기</a>
-  <a class="btn cta-bar__secondary" href="/#location">오시는 길</a>
+  <a class="btn btn--primary" href="/booking/">예약 요청</a>
+  <a class="btn cta-bar__secondary" href={telHref}>전화하기</a>
 </div>
 
 <style>
@@ -17,7 +17,7 @@ import { telHref } from '../data/shop';
       inset: auto 0 0 0;
       z-index: 60;
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 3fr 2fr;
       gap: var(--sp-2);
       height: var(--cta-bar-h);
       padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom));

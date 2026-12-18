@@ -14,7 +14,7 @@ import { shop, telHref } from '../data/shop';
       <p class="hero__lead">{shop.description}</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href={telHref}>📞 {shop.phone}</a>
-        <a class="btn btn--ghost" href="#services">서비스 보기</a>
+        <a class="btn btn--ghost" href="/booking/">예약 요청</a>
       </div>
     </div>
   </section>
@@ -78,7 +78,7 @@ import { shop, telHref } from '../data/shop';
       <div class="contact">
         <p class="muted">예약·상담</p>
         <a class="contact__phone" href={telHref}>{shop.phone}</a>
-        <p class="muted">홈페이지 예약 요청은 곧 열립니다.</p>
+        <a class="btn btn--primary contact__btn" href="/booking/">홈페이지로 예약 요청</a>
       </div>
     </div>
   </section>
@@ -217,6 +217,9 @@ import { shop, telHref } from '../data/shop';
   }
   .contact .muted:first-child {
     margin-top: 0;
+  }
+  .contact__btn {
+    margin-top: var(--sp-6);
   }
   .contact__phone {
     display: block;

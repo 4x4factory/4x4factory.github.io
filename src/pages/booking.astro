@@ -1,0 +1,450 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { shop, telHref } from '../data/shop';
+import { BOOKING_API_URL } from '../data/booking-config';
+import { LIMITS, SERVICE_TYPES, TIME_SLOTS, VEHICLES } from '../../shared/booking';
+
+const enabled = BOOKING_API_URL !== '';
+---
+
+<BaseLayout title="예약 요청" description={`${shop.name} 정비·튜닝 예약 요청. 접수 후 전화로 일정을 확정해 드립니다.`}>
+  <section class="page-head">
+    <div class="container narrow">
+      <p class="eyebrow">Booking</p>
+      <h1 class="section-title">예약 요청</h1>
+      <p class="lead">
+        원하시는 날짜와 작업을 남겨 주시면 확인 후 <strong>전화나 문자로 일정을 확정</strong>해 드립니다.
+        출장 작업이 있는 날은 일정이 조정될 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section booking">
+    <div class="container narrow">
+      {
+        !enabled && (
+          <div class="panel">
+            <h2>홈페이지 예약은 준비 중입니다</h2>
+            <p>지금은 전화로 예약해 주세요.</p>
+            <a class="btn btn--primary" href={telHref}>📞 {shop.phone}</a>
+          </div>
+        )
+      }
+
+      {
+        enabled && (
+          <>
+            <form class="form" data-booking data-api={BOOKING_API_URL} novalidate>
+              <fieldset class="field" data-field="date">
+                <legend>
+                  희망 날짜 <em>필수</em>
+                </legend>
+                <div class="chips chips--scroll" data-dates>
+                  <span class="hint">예약 가능한 날짜를 불러오는 중…</span>
+                </div>
+                <p class="error" data-error-for="date" />
+              </fieldset>
+
+              <fieldset class="field" data-field="timeSlot">
+                <legend>
+                  희망 시간대 <em>필수</em>
+                </legend>
+                <div class="chips">
+                  {TIME_SLOTS.map((t) => (
+                    <label class="chip">
+                      <input type="radio" name="timeSlot" value={t} />
+                      <span>{t}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="error" data-error-for="timeSlot" />
+              </fieldset>
+
+              <fieldset class="field" data-field="serviceType">
+                <legend>
+                  작업 종류 <em>필수</em>
+                </legend>
+                <div class="chips">
+                  {SERVICE_TYPES.map((s) => (
+                    <label class="chip">
+                      <input type="radio" name="serviceType" value={s} />
+                      <span>{s}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="error" data-error-for="serviceType" />
+              </fieldset>
+
+              <fieldset class="field" data-field="vehicle">
+                <legend>
+                  차종 <em>필수</em>
+                </legend>
+                <div class="chips">
+                  {VEHICLES.map((v) => (
+                    <label class="chip">
+                      <input type="radio" name="vehicle" value={v} />
+                      <span>{v}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="error" data-error-for="vehicle" />
+              </fieldset>
+
+              <div class="row">
+                <div class="field" data-field="name">
+                  <label for="f-name">
+                    이름 <em>필수</em>
+                  </label>
+                  <input id="f-name" name="name" autocomplete="name" maxlength={LIMITS.name} />
+                  <p class="error" data-error-for="name" />
+                </div>
+                <div class="field" data-field="phone">
+                  <label for="f-phone">
+                    휴대폰 번호 <em>필수</em>
+                  </label>
+                  <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" />
+                  <p class="error" data-error-for="phone" />
+                </div>
+              </div>
+
+              <div class="field field--short" data-field="year">
+                <label for="f-year">연식</label>
+                <input id="f-year" name="year" inputmode="numeric" maxlength={LIMITS.year} placeholder="예: 2021" />
+                <p class="error" data-error-for="year" />
+              </div>
+
+              <div class="field" data-field="message">
+                <label for="f-message">증상·요청 사항</label>
+                <textarea
+                  id="f-message"
+                  name="message"
+                  rows="5"
+                  maxlength={LIMITS.message}
+                  placeholder="예: 주행 중 하체에서 소리가 나요 / 35인치 타이어로 교체하고 싶어요"
+                />
+                <p class="error" data-error-for="message" />
+              </div>
+
+              <div class="hp" aria-hidden="true">
+                <label>
+                  웹사이트 <input name="website" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+
+              <div class="field consent" data-field="consent">
+                <details>
+                  <summary>개인정보 수집·이용 안내</summary>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <th>수집 항목</th>
+                        <td>이름, 휴대폰 번호, 차종·연식, 희망 일정, 요청 내용</td>
+                      </tr>
+                      <tr>
+                        <th>이용 목적</th>
+                        <td>예약 확인 및 일정 안내 연락</td>
+                      </tr>
+                      <tr>
+                        <th>보유 기간</th>
+                        <td>접수일로부터 1년 후 파기</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    동의를 거부할 수 있으며, 이 경우 홈페이지 예약은 어렵고 전화로 예약하실 수 있습니다.
+                    <a href="/policy/privacy/">개인정보처리방침 전체 보기</a>
+                  </p>
+                </details>
+                <label class="check">
+                  <input type="checkbox" name="consent" />
+                  <span>
+                    개인정보 수집·이용에 동의합니다 <em>필수</em>
+                  </span>
+                </label>
+                <p class="error" data-error-for="consent" />
+              </div>
+
+              <button class="btn btn--primary submit" type="submit">
+                예약 요청 보내기
+              </button>
+              <p class="status" data-status role="alert" />
+              <p class="hint center">
+                급하시면 <a href={telHref}>{shop.phone}</a>로 전화 주세요.
+              </p>
+            </form>
+
+            <div class="panel done" data-done hidden>
+              <div class="done__icon" aria-hidden="true">✓</div>
+              <h2>예약 요청이 접수됐습니다</h2>
+              <p>확인 후 전화나 문자로 일정을 확정해 드릴게요.</p>
+              <a class="btn btn--primary" href="/">홈으로</a>
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initBooking } from '../scripts/booking';
+  const form = document.querySelector<HTMLFormElement>('form[data-booking]');
+  if (form) void initBooking(form);
+</script>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-16) 0;
+  }
+  .narrow {
+    max-width: 680px;
+  }
+  .lead {
+    margin-top: var(--sp-4);
+    color: var(--c-text-muted);
+    font-size: var(--fs-lg);
+  }
+  .booking {
+    padding-top: var(--sp-8);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--sp-8);
+  }
+  .field {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .field legend,
+  .field > label {
+    font-weight: 700;
+    padding: 0;
+    margin-bottom: var(--sp-2);
+  }
+  em {
+    font-style: normal;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-accent-strong);
+    margin-left: var(--sp-1);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+  }
+  .field--short {
+    max-width: 200px;
+  }
+
+  input:not([type='radio'], [type='checkbox']),
+  textarea {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:not([type='radio'], [type='checkbox']):focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px var(--c-accent-soft);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .field--invalid input,
+  .field--invalid textarea {
+    border-color: #d14343;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  .chips--scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--sp-2);
+    scroll-snap-type: x proximity;
+  }
+  .chips :global(.chip) {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .chips :global(.chip input) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chips :global(.chip span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--sp-4);
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  }
+  .chips :global(.chip:hover span) {
+    border-color: #c9c8c3;
+  }
+  .chips :global(.chip input:checked + span) {
+    background: var(--c-dark);
+    border-color: var(--c-dark);
+    color: #fff;
+  }
+  .chips :global(.chip input:focus-visible + span) {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+  .chips :global(.chip--date span) {
+    flex-direction: column;
+    justify-content: center;
+    width: 64px;
+    height: 68px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    line-height: 1.2;
+  }
+  .chips :global(.chip--date small) {
+    font-size: 0.75rem;
+    color: var(--c-text-muted);
+  }
+  .chips :global(.chip--sat small) {
+    color: #2f6fd6;
+  }
+  .chips :global(.chip--date input:checked + span small) {
+    color: var(--c-accent);
+  }
+  .chips :global(.chip--date b) {
+    font-size: var(--fs-lg);
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .consent details {
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--fs-sm);
+    color: var(--c-text-muted);
+  }
+  .consent summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--c-text);
+  }
+  .consent table {
+    width: 100%;
+    margin-block: var(--sp-3);
+    border-collapse: collapse;
+  }
+  .consent th,
+  .consent td {
+    text-align: left;
+    padding: var(--sp-2) 0;
+    border-top: 1px solid var(--c-border);
+    vertical-align: top;
+  }
+  .consent th {
+    width: 6rem;
+    font-weight: 600;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--c-accent);
+  }
+
+  .error {
+    color: #d14343;
+    font-size: var(--fs-sm);
+    min-height: 0;
+  }
+  .error:empty {
+    display: none;
+  }
+  .hint {
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+  .center {
+    text-align: center;
+  }
+  .submit {
+    width: 100%;
+    min-height: 56px;
+    font-size: var(--fs-lg);
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    color: #d14343;
+    text-align: center;
+    font-weight: 600;
+  }
+  .status:empty {
+    display: none;
+  }
+
+  .panel {
+    text-align: center;
+    padding: var(--sp-12) var(--sp-6);
+    border-radius: var(--radius);
+    background: var(--c-surface);
+    display: grid;
+    gap: var(--sp-3);
+    justify-items: center;
+  }
+  .panel h2 {
+    font-size: var(--fs-xl);
+  }
+  .panel p {
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-3);
+  }
+  .done__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 767px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

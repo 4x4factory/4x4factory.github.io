@@ -6,7 +6,11 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "gas:check": "tsc -p gas/tsconfig.json",
+    "gas:build": "npm run gas:check && node gas/build.mjs",
+    "gas:push": "npm run gas:build && clasp -P gas push --force",
+    "gas:login": "clasp login"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -14,6 +18,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@google/clasp": "^3.4.1",
+    "@types/google-apps-script": "^2.0.19",
+    "esbuild": "^0.28.2",
     "typescript": "^6.0.3"
   }
 }

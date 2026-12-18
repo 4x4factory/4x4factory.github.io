@@ -1,5 +1,5 @@
 ---
-import { shop, telHref } from '../data/shop';
+import { shop } from '../data/shop';
 
 const links = [
   { href: '/#services', label: '서비스' },
@@ -16,7 +16,7 @@ const links = [
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      <a class="btn btn--primary nav__cta" href={telHref}>전화 예약</a>
+      <a class="btn btn--primary nav__cta" href="/booking/">예약 요청</a>
     </nav>
   </div>
 </header>
