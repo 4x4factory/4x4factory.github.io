@@ -28,6 +28,8 @@ export const shop = {
     { days: '토', hours: '10:00 – 17:00' },
     { days: '일', hours: '휴무' },
   ] satisfies readonly OpeningHours[],
+  // TODO: 주차 안내 문구 (예: '매장 앞 2대 주차 가능'). 비워 두면 오시는 길 페이지에 표시하지 않음
+  parking: undefined as string | undefined,
   notice: '출장 작업이 잦아 매장이 비는 날이 있습니다. 방문 전 꼭 전화로 확인해 주세요.',
   // TODO: 실제 서비스 메뉴로 교체
   services: [

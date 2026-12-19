@@ -74,6 +74,7 @@ import { shop, telHref } from '../data/shop';
           <a class="btn btn--primary" href={shop.naverMap} target="_blank" rel="noopener">네이버 지도</a>
           <a class="btn map-links__alt" href={shop.kakaoMap} target="_blank" rel="noopener">카카오맵</a>
         </div>
+        <a class="more-link" href="/location/">지도·영업시간 자세히 보기 →</a>
       </div>
       <div class="contact">
         <p class="muted">예약·상담</p>
@@ -206,6 +207,16 @@ import { shop, telHref } from '../data/shop';
     flex-wrap: wrap;
     gap: var(--sp-3);
     margin-top: var(--sp-6);
+  }
+  .more-link {
+    display: inline-block;
+    margin-top: var(--sp-4);
+    font-weight: 600;
+    color: var(--c-accent-strong);
+    text-decoration: none;
+  }
+  .more-link:hover {
+    text-decoration: underline;
   }
   .map-links__alt {
     background: var(--c-surface);
