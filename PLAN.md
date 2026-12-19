@@ -135,7 +135,8 @@ GAS 웹앱 doPost
 - [x] Pretendard 폰트 적용
 - [x] `BaseLayout`: 헤더(로고·메뉴), 푸터(사업자 정보·연락처·정책 링크), 모바일 하단 고정 CTA 바
 - [x] `shop.ts`에 상호·주소·전화·영업시간·서비스 목록 정리 (모든 페이지가 이 데이터를 사용)
-- [ ] SEO 공통: `<title>`/`description`, Open Graph 이미지, `AutoRepair` JSON-LD, `sitemap`
+- [x] SEO 공통: `<title>`/`description`, Open Graph 이미지(임시 브랜드 이미지 `public/images/og.png` → 대표 사진 생기면 교체), `AutoRepair` JSON-LD, `sitemap`
+- [ ] 실제 영업시간 받으면 JSON-LD에 `openingHoursSpecification` 추가 (임시값은 넣지 않음)
 
 ### Phase 3 — 페이지 제작
 - [ ] 메인: 히어로, 공지 배너, 주요 서비스 카드, 작업 사례 미리보기, 위치·영업시간, 예약 버튼
@@ -169,7 +170,7 @@ GAS 웹앱 doPost
 ### Phase 5 — 오픈 & 검색 노출
 - [ ] 네이버 서치어드바이저, 구글 서치콘솔 등록 + 사이트맵 제출
 - [ ] 네이버 스마트플레이스·인스타 프로필에 홈페이지 주소 등록
-- [ ] (선택) 커스텀 도메인 연결 (`public/CNAME`)
+- [x] (선택) 커스텀 도메인 연결 — `4x4factory.co.kr` (Actions 배포라 `CNAME` 파일 불필요, Pages 설정에서 연결)
 
 ### 나중에 (필요해지면)
 - [ ] 구글 캘린더 연동 (확정하면 일정 자동 생성)
