@@ -29,47 +29,63 @@ const links = [
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: rgb(232 220 199 / 0.92);
+    background: rgb(0 0 0 / 0.72);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--c-border);
   }
   .header__inner {
+    position: relative;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    max-width: none;
   }
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--sp-2);
     text-decoration: none;
-    font-weight: 700;
-    font-size: var(--fs-lg);
   }
   .logo__img {
     display: block;
     width: auto;
-    height: 32px;
+    height: 28px;
   }
   .nav {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
-    gap: var(--sp-6);
+    justify-content: center;
+    pointer-events: none;
   }
+  .nav a {
+    pointer-events: auto;
+  }
+  /* 메뉴 링크는 가운데, 예약 버튼은 오른쪽 끝 */
   .nav a:not(.btn) {
+    padding: var(--sp-2) var(--sp-6);
     text-decoration: none;
-    font-weight: 700;
-    color: var(--c-text-muted);
+    font-size: var(--fs-lg);
+    color: var(--c-text);
     transition: color var(--dur) var(--ease);
   }
   .nav a:not(.btn):hover {
-    color: var(--c-text);
+    color: var(--c-text-muted);
   }
   .nav__cta {
+    position: absolute;
+    right: var(--sp-6);
+    top: 50%;
+    translate: 0 -50%;
     min-height: 40px;
     padding: 0 var(--sp-4);
     font-size: var(--fs-sm);
+  }
+  @media (max-width: 1023px) {
+    .nav a:not(.btn) {
+      padding-inline: var(--sp-3);
+      font-size: var(--fs-base);
+    }
   }
   @media (max-width: 767px) {
     .nav {

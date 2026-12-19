@@ -128,7 +128,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   }
   .address {
     font-size: var(--fs-xl);
-    font-weight: 700;
+    font-weight: 500;
   }
   .copy-btn {
     min-height: 36px;
@@ -139,7 +139,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     color: inherit;
     font: inherit;
     font-size: var(--fs-sm);
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
     transition: background-color var(--dur) var(--ease);
   }
@@ -154,8 +154,9 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   }
 
   .notice {
-    background: var(--c-oat);
+    border-block: 1px solid var(--c-border);
     font-size: var(--fs-sm);
+    color: var(--c-text-muted);
   }
   .notice__inner {
     display: flex;
@@ -164,7 +165,18 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     padding-block: var(--sp-4);
   }
   .notice strong {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     color: var(--c-text);
+    font-weight: 500;
+  }
+  .notice strong::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-accent);
   }
 
   .storefront {
@@ -218,12 +230,18 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   }
   .panel__title {
     font-size: var(--fs-lg);
-    font-weight: 700;
+    font-weight: 500;
     margin-bottom: var(--sp-4);
   }
   .panel--dark {
-    background: var(--c-dark);
-    border-color: var(--c-dark);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: var(--c-border-strong);
+    background:
+      radial-gradient(circle at 110% 120%, rgb(62 255 180 / 0.28), transparent 55%),
+      radial-gradient(circle at 80% 130%, rgb(48 35 174 / 0.6), transparent 60%),
+      var(--c-bg);
     color: var(--c-on-dark);
   }
   .panel__label {
@@ -233,8 +251,10 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   .phone {
     display: block;
     margin-top: var(--sp-1);
-    font-size: var(--fs-2xl);
-    font-weight: 700;
+    font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
+    font-weight: 500;
+    line-height: var(--lh-tight);
+    white-space: nowrap;
     text-decoration: none;
     font-variant-numeric: tabular-nums;
   }
@@ -248,11 +268,10 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     gap: var(--sp-3);
   }
   .btn--soft {
-    background: var(--c-bg);
-    border-color: var(--c-border);
+    border-color: var(--c-border-strong);
   }
   .btn--soft:hover {
-    background: var(--c-oat);
+    background: rgb(255 255 255 / 0.1);
   }
   .hint {
     margin-top: var(--sp-4);
@@ -272,7 +291,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     border-top: 1px solid var(--c-border);
   }
   .hours dt {
-    font-weight: 700;
+    font-weight: 500;
   }
   .hours dd {
     margin: 0;

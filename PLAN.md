@@ -17,7 +17,7 @@
 |---|---|---|
 | 사이트 프레임워크 | **Astro + TypeScript (strict)** | 여러 페이지로 된 정적 사이트에 최적. 결과물이 순수 HTML이라 빠르고 검색 노출에 유리. 필요한 곳에만 JS가 들어감 |
 | 스타일 | **일반 CSS + 디자인 토큰(CSS 변수)**, 컴포넌트별 scoped CSS | 의존성 없이 깔끔하게 관리. 색·간격·글꼴을 변수 한 곳에서 통일 |
-| 폰트 | **고운바탕** (Google Fonts, 한글 휴머니스트 세리프) | Organic 디자인 방향의 세리프. 2026-12-19 Pretendard에서 변경 |
+| 폰트 | **Pretendard** (jsDelivr, Inter 기반 한글 산세리프) | Figma 참고 디자인(thirdweb.studio, Inter Medium)에 맞춤. 2026-12-19 고운바탕에서 변경 |
 | 예약 폼 로직 | TypeScript 모듈 (`src/scripts/booking.ts`) | 입력 검증, 날짜 제한, GAS 전송 |
 | 예약 백엔드 | **Google Apps Script 웹앱 + 구글 시트**, TypeScript로 작성 → esbuild로 번들 → `clasp push` | 무료, 서버 관리 불필요, 시트에서 바로 예약 확인 |
 | 공용 타입 | `shared/booking.ts` | 사이트와 GAS가 같은 예약 데이터 타입을 사용 → 필드 불일치 방지 |

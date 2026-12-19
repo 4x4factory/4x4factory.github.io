@@ -224,14 +224,14 @@ const enabled = BOOKING_API_URL !== '';
   }
   .field legend,
   .field > label {
-    font-weight: 700;
+    font-weight: 500;
     padding: 0;
     margin-bottom: var(--sp-2);
   }
   em {
     font-style: normal;
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 400;
     color: var(--c-accent-strong);
     margin-left: var(--sp-1);
   }
@@ -261,7 +261,7 @@ const enabled = BOOKING_API_URL !== '';
   textarea:focus {
     outline: none;
     border-color: var(--c-moss);
-    box-shadow: 0 0 0 3px rgb(96 108 56 / 0.3);
+    box-shadow: 0 0 0 3px rgb(83 160 253 / 0.3);
   }
   textarea {
     resize: vertical;
@@ -300,7 +300,7 @@ const enabled = BOOKING_API_URL !== '';
     border: 1px solid var(--c-border-strong);
     border-radius: 999px;
     background: var(--c-surface);
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
     transition:
       border-color var(--dur) var(--ease),
@@ -311,9 +311,9 @@ const enabled = BOOKING_API_URL !== '';
     background: var(--c-oat);
   }
   .chips :global(.chip input:checked + span) {
-    background: var(--c-dark);
-    border-color: var(--c-dark);
-    color: var(--c-on-dark);
+    background: var(--c-text);
+    border-color: var(--c-text);
+    color: var(--c-bg);
   }
   .chips :global(.chip input:disabled + span) {
     color: var(--c-text-muted);
@@ -343,7 +343,7 @@ const enabled = BOOKING_API_URL !== '';
     color: var(--c-moss-text);
   }
   .chips :global(.chip--date input:checked + span small) {
-    color: var(--c-on-dark-accent);
+    color: rgb(0 0 0 / 0.6);
   }
   .chips :global(.chip--date b) {
     font-size: var(--fs-lg);

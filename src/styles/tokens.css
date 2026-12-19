@@ -1,44 +1,49 @@
 /*
- * 디자인 방향: Organic (.claude/skills/frontend-design/SKILL.md)
- * 흙·모래·이끼 색, 휴머니스트 세리프(고운바탕), 16–32px 둥근 모서리, 2–3% 종이 질감.
- * 시그니처: 지형도 등고선 가장자리 (src/components/Contour.astro)
- * 대비 수치는 모래색(#E8DCC7) 배경 기준. 이 범위 밖의 색(순백·순흑·차가운 회색·크림)은 쓰지 않음.
+ * 디자인 방향: Studio Dark (Figma 참고: TOP 50 WEBSITES › thirdweb.studio 대지)
+ * 순검정 바탕, 흰 글자, 흰색 60% 보조 글자, Inter 계열 산세리프(Pretendard) Medium 큰 제목.
+ * 장식: 흰 가는 선의 기하 도형(src/components/LineArt.astro)과 초록·파랑·남색 빛 번짐.
+ * 대비 수치는 검정(#000) 배경 기준.
  */
 :root {
   /* surface */
-  --c-bg: #e8dcc7; /* sand */
-  --c-surface: #e0d0b5; /* sand와 oat 사이: 회색 대신 쓰는 한 단계 진한 면 */
-  --c-oat: #d4b895; /* oat: 공지 띠 같은 강조 면. 이 위에는 본문색(--c-text)만 */
-  --c-border: #cdb99a; /* 장식용 선 */
-  --c-border-strong: #7e6a52; /* 입력칸 테두리 (배경 대비 3:1 이상) */
+  --c-bg: #000;
+  --c-surface: #141414; /* 카드·입력칸 면 */
+  --c-oat: #1f1f1f; /* 공지 띠, hover 면 */
+  --c-border: rgb(255 255 255 / 0.14); /* 장식용 가는 선 */
+  --c-border-strong: rgb(255 255 255 / 0.42); /* 입력칸 테두리 (3:1 이상) */
 
   /* text */
-  --c-text: #2b2620; /* 짙은 흙색 (11.1:1) */
-  --c-text-muted: #5a4c3c; /* 6.1:1, surface 위 5.5:1 */
+  --c-text: #fff;
+  --c-text-muted: rgb(255 255 255 / 0.6); /* 7.4:1 */
+  --c-text-faint: rgb(255 255 255 / 0.3); /* 장식용 작은 글자 */
 
-  /* accent */
-  --c-accent: #c66b3d; /* terracotta: 선·도형 전용. 글자로 쓰지 말 것 (2.8:1) */
-  --c-accent-strong: #8e431f; /* 짙은 테라코타: 글자, 주 버튼 면 (5.2:1) */
-  --c-accent-hover: #763618; /* 주 버튼 hover (모래색 글자 6.7:1) */
-  --c-on-accent: #e8dcc7; /* 주 버튼 글자 */
-  --c-moss: #606c38; /* 포커스 테두리 (4.2:1) */
-  --c-moss-text: #4a5429; /* 링크·토요일 표시 (6.0:1) */
-  --c-error: #9e2f1c; /* 5.4:1 */
+  /* accent (참고 디자인의 빛 번짐 색) */
+  --c-accent: #3effb4; /* 초록: 주 버튼 면, 강조 글자 (15:1) */
+  --c-accent-strong: #3effb4;
+  --c-accent-hover: #8affd3;
+  --c-on-accent: #000;
+  --c-blue: #53a0fd; /* 파랑 (7.5:1) */
+  --c-indigo: #3023ae; /* 남색: 장식 전용 */
+  --c-moss: #53a0fd; /* 포커스 테두리 */
+  --c-moss-text: #53a0fd; /* 토요일 표시 */
+  --c-error: #ff7a66; /* 7.9:1 */
 
-  /* dark (히어로·푸터·강조 패널) */
-  --c-dark: #2e3323; /* 짙은 이끼색 */
-  --c-on-dark: #e8dcc7; /* 9.6:1 */
-  --c-on-dark-muted: #d4b895; /* 6.9:1 */
-  --c-on-dark-accent: #cc9a45; /* 황토색 5.1:1 */
+  /* dark (히어로·푸터·강조 패널): 바탕과 같은 검정 */
+  --c-dark: #000;
+  --c-on-dark: #fff;
+  --c-on-dark-muted: rgb(255 255 255 / 0.6);
+  --c-on-dark-accent: #3effb4;
 
   /* type */
-  --font-serif: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --font-sans: 'Pretendard Variable', Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
   --fs-sm: 0.875rem;
   --fs-base: 1.0625rem;
   --fs-lg: 1.1875rem;
-  --fs-xl: 1.4375rem;
-  --fs-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
-  --fs-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --fs-xl: 1.625rem;
+  --fs-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --fs-3xl: clamp(2.75rem, 1.2rem + 6.4vw, 6rem);
+  --lh-tight: 1.09;
 
   /* space */
   --sp-1: 0.25rem;
@@ -50,17 +55,18 @@
   --sp-12: 3rem;
   --sp-16: 4rem;
   --sp-24: 6rem;
+  --sp-32: 8rem;
 
-  /* shape */
-  --radius: 28px;
-  --radius-sm: 16px;
-  --shadow: 0 10px 30px rgb(58 46 36 / 0.14);
+  /* shape: 모서리는 거의 각지게 */
+  --radius: 4px;
+  --radius-sm: 4px;
+  --shadow: none;
 
-  /* motion: 300–500ms 부드럽게 */
+  /* motion */
   --ease: cubic-bezier(0.33, 0.1, 0.25, 1);
   --dur: 0.4s;
 
-  --container: 1120px;
-  --header-h: 64px;
+  --container: 1240px;
+  --header-h: 72px;
   --cta-bar-h: 68px;
 }

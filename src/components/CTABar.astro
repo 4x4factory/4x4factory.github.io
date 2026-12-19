@@ -21,12 +21,12 @@ import { telHref } from '../data/shop';
       gap: var(--sp-2);
       height: var(--cta-bar-h);
       padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom));
-      background: var(--c-bg);
+      background: rgb(0 0 0 / 0.85);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--c-border);
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     }
     .cta-bar__secondary {
-      background: var(--c-surface);
+      border-color: var(--c-border-strong);
       color: var(--c-text);
     }
   }

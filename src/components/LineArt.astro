@@ -1,0 +1,55 @@
+---
+/**
+ * 장식: 흰 가는 선으로 그린 기하 도형 띠 (사분원·대각선·삼각형).
+ * 섹션 사이 구분선으로 씀. 좁은 화면에서는 양옆이 잘리고 도형 비율·선 두께는 그대로.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+
+// 한 칸 = 180×180, 가로 8칸 × 세로 2칸
+const paths = [
+  // 1행
+  'M0 180 A180 180 0 0 1 180 0',
+  'M180 180 L360 0',
+  'M360 0 H540 V180',
+  'M540 180 A180 180 0 0 0 720 0',
+  'M720 180 L810 0 L900 180',
+  'M900 0 V180 H1080',
+  'M1080 180 A180 180 0 0 1 1260 0',
+  'M1260 0 L1440 180',
+  // 2행
+  'M0 180 H180 V360',
+  'M180 360 A180 180 0 0 1 360 180',
+  'M360 180 V360 H540',
+  'M540 180 L720 360',
+  'M720 360 A180 180 0 0 0 900 180',
+  'M900 180 H1080',
+  'M1080 360 L1170 180 L1260 360',
+  'M1260 360 A180 180 0 0 1 1440 180',
+];
+---
+
+<svg
+  class:list={['line-art', cls]}
+  viewBox="0 0 1440 360"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    {paths.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+  </g>
+</svg>
+
+<style>
+  .line-art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 1;
+    min-height: 140px;
+    color: rgb(255 255 255 / 0.4);
+    pointer-events: none;
+  }
+</style>
