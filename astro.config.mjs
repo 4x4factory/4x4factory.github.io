@@ -3,6 +3,6 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://4x4factory.github.io',
+  site: 'https://4x4factory.co.kr',
   integrations: [sitemap()],
 });
