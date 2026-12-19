@@ -48,7 +48,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--c-accent);
+  outline: 3px solid var(--c-accent-hover);
   outline-offset: 2px;
 }
 
@@ -99,11 +99,11 @@ img {
 
 .btn--primary {
   background: var(--c-accent);
-  color: #fff;
+  color: var(--c-on-accent);
 }
 
 .btn--primary:hover {
-  background: var(--c-accent-strong);
+  background: var(--c-accent-hover);
 }
 
 .btn--ghost {

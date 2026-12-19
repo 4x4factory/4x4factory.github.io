@@ -257,7 +257,7 @@ const enabled = BOOKING_API_URL !== '';
   input:not([type='radio'], [type='checkbox']):focus,
   textarea:focus {
     outline: none;
-    border-color: var(--c-accent);
+    border-color: var(--c-accent-hover);
     box-shadow: 0 0 0 3px var(--c-accent-soft);
   }
   textarea {
@@ -310,7 +310,7 @@ const enabled = BOOKING_API_URL !== '';
     color: #fff;
   }
   .chips :global(.chip input:focus-visible + span) {
-    outline: 3px solid var(--c-accent);
+    outline: 3px solid var(--c-accent-hover);
     outline-offset: 2px;
   }
   .chips :global(.chip--date span) {
@@ -383,7 +383,7 @@ const enabled = BOOKING_API_URL !== '';
   }
 
   .error {
-    color: #d14343;
+    color: #c4383a;
     font-size: var(--fs-sm);
     min-height: 0;
   }
@@ -407,7 +407,7 @@ const enabled = BOOKING_API_URL !== '';
     cursor: wait;
   }
   .status {
-    color: #d14343;
+    color: #c4383a;
     text-align: center;
     font-weight: 600;
   }
@@ -438,7 +438,7 @@ const enabled = BOOKING_API_URL !== '';
     height: 56px;
     border-radius: 50%;
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     font-size: 28px;
     font-weight: 800;
   }
