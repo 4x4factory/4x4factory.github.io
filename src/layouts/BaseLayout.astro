@@ -11,9 +11,11 @@ interface Props {
   description?: string;
   /** 샵 헤더·푸터 없이 단독 페이지로 표시 (예: 쇼츠 앱 소개) */
   bare?: boolean;
+  /** 검색 결과에 나오지 않게 함 (예: 사진이 아직 없는 갤러리) */
+  noindex?: boolean;
 }
 
-const { title, description = shop.description, bare = false } = Astro.props;
+const { title, description = shop.description, bare = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${shop.name}` : `${shop.name} – ${shop.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // 임시 브랜드 이미지. 대표 작업 사진이 생기면 1200x630으로 같은 경로에 교체.
@@ -53,6 +55,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />

@@ -1,11 +1,14 @@
 ---
 import { shop } from '../data/shop';
+import { workPhotos } from '../data/photos';
 
 const links = [
   { href: '/#services', label: '서비스' },
+  // 작업 사진이 있을 때만 메뉴에 표시
+  ...(workPhotos.length > 0 ? [{ href: '/gallery/', label: '작업 사례' }] : []),
   { href: '/#hours', label: '영업시간' },
   { href: '/location/', label: '오시는 길' },
-] as const;
+];
 ---
 
 <header class="header">
