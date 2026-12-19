@@ -45,6 +45,7 @@ const hasPhotos = photos.length > 0;
                   <Image
                     src={p.image}
                     alt={p.alt}
+                    width={800}
                     widths={[400, 800]}
                     sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 360px"
                     loading={i < 6 ? 'eager' : 'lazy'}

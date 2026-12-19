@@ -1,6 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { shop, telHref } from '../data/shop';
+import { shopPhotos } from '../data/photos';
+
+const storefront = shopPhotos[0];
 
 // 키 없이 쓸 수 있는 구글 지도 임베드. 네이버·카카오 지도 임베드는 API 키가 필요해서 버튼 링크로 연결합니다.
 const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.address)}&hl=ko&z=16&output=embed`;
@@ -27,6 +31,20 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   </div>
 
   <section class="section">
+    {
+      storefront && (
+        <figure class="container storefront">
+          <Image
+            src={storefront.image}
+            alt="포바이포팩토리 매장 외관. 빨간색과 회색 건물에 4x4 FACTORY 간판"
+            width={1600}
+            widths={[640, 1120, 1600]}
+            sizes="(max-width: 1120px) 100vw, 1120px"
+          />
+          <figcaption>빨간색·회색 건물에 <b>4x4 FACTORY</b> 간판이 보이면 도착입니다.</figcaption>
+        </figure>
+      )
+    }
     <div class="container layout">
       <div class="map">
         <iframe
@@ -149,6 +167,23 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     color: var(--c-accent-strong);
   }
 
+  .storefront {
+    margin-block: 0 var(--sp-8);
+  }
+  .storefront :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: var(--radius);
+  }
+  .storefront figcaption {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--c-text-muted);
+  }
+
   .layout {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -254,6 +289,10 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   @media (max-width: 767px) {
     .page-head {
       padding-block: var(--sp-12) var(--sp-6);
+    }
+    .storefront :global(img) {
+      aspect-ratio: 4 / 3;
+      object-position: 60% 50%;
     }
   }
 </style>

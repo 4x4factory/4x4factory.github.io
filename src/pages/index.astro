@@ -63,7 +63,7 @@ const previewPhotos = workPhotos.slice(0, 6);
             {previewPhotos.map((p) => (
               <li>
                 <a href="/gallery/" aria-label={`${p.alt} – 작업 사례 보기`}>
-                  <Image src={p.image} alt={p.alt} widths={[400, 800]} sizes="(max-width: 600px) 50vw, 360px" />
+                  <Image src={p.image} alt={p.alt} width={800} widths={[400, 800]} sizes="(max-width: 600px) 50vw, 360px" />
                 </a>
               </li>
             ))}
