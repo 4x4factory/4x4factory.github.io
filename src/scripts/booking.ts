@@ -100,8 +100,7 @@ export async function initBooking(form: HTMLFormElement): Promise<void> {
   const submit = $<HTMLButtonElement>(form, 'button[type="submit"]');
   const done = $<HTMLElement>(document, '[data-done]');
 
-  const blocked = await loadBlocked(api);
-  renderDates(dateBox, bookableDates(blocked));
+  let blocked: string[] = [];
 
   const phone = $<HTMLInputElement>(form, 'input[name="phone"]');
   phone.addEventListener('input', () => formatPhoneInput(phone));
@@ -140,4 +139,9 @@ export async function initBooking(form: HTMLFormElement): Promise<void> {
       submit.textContent = '예약 요청 보내기';
     }
   });
+
+  // 제출 처리기를 먼저 붙인 뒤에 휴무 목록을 불러옴. 버튼은 날짜가 표시된 다음에 풀어 줌
+  blocked = await loadBlocked(api);
+  renderDates(dateBox, bookableDates(blocked));
+  submit.disabled = false;
 }

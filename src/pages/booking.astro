@@ -164,7 +164,8 @@ const enabled = BOOKING_API_URL !== '';
                 <p class="error" data-error-for="consent" />
               </div>
 
-              <button class="btn btn--primary submit" type="submit">
+              {/* 스크립트가 제출을 처리할 준비가 될 때까지 잠가 둠 (그 전에 누르면 브라우저가 입력값을 주소창에 붙여 보냄) */}
+              <button class="btn btn--primary submit" type="submit" disabled>
                 예약 요청 보내기
               </button>
               <p class="status" data-status role="alert" />
