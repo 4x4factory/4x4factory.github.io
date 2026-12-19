@@ -15,7 +15,6 @@ const links = [
   <div class="container header__inner">
     <a class="logo" href="/" aria-label={`${shop.name} 홈`}>
       <img class="logo__img" src="/images/logo.png" alt={shop.nameEn} width="444" height="96" />
-      <span class="logo__text">{shop.name}</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -52,10 +51,6 @@ const links = [
     display: block;
     width: auto;
     height: 32px;
-  }
-  .logo__text {
-    font-size: var(--fs-base);
-    color: var(--c-text-muted);
   }
   .nav {
     display: flex;

@@ -141,7 +141,7 @@ GAS 웹앱 doPost
 - [x] Organic 디자인 적용 (2026-12-19): 전 페이지 색·글꼴·모서리·질감, 등고선 가장자리, SVG 아이콘. Lighthouse(모바일) 메인 97/100/100/100, 예약 99/100/100/100, 오시는 길 98/100/100/100, 갤러리 99/100/100/100. 히어로 설명 글자 대비(사진 가장 밝은 점 기준) 데스크톱 4.87, 모바일 5.19
 - [x] `BaseLayout`: 헤더(로고·메뉴), 푸터(사업자 정보·연락처·정책 링크), 모바일 하단 고정 CTA 바
 - [x] `shop.ts`에 상호·주소·전화·영업시간·서비스 목록 정리 (모든 페이지가 이 데이터를 사용)
-- [x] SEO 공통: `<title>`/`description`, Open Graph 이미지(`public/images/og.jpg`: 매장 사진 + 로고), `AutoRepair` JSON-LD, `sitemap`
+- [x] SEO 공통: `<title>`/`description`, Open Graph 이미지(`public/images/og-v2.jpg`: 매장 사진 + 로고, Organic 색감·등고선, 2026-12-19 교체), `AutoRepair` JSON-LD, `sitemap`
 - [x] JSON-LD에 `openingHoursSpecification` 추가
 
 ### Phase 3 — 페이지 제작
