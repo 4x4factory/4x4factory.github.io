@@ -4,7 +4,7 @@ import { build } from 'esbuild';
 import { copyFileSync, mkdirSync } from 'node:fs';
 
 // 편집기는 첫 번째 함수를 기본으로 선택하므로 setup을 맨 앞에 둡니다.
-const ENTRY_POINTS = ['setup', 'purgeOld', 'doGet', 'doPost'];
+const ENTRY_POINTS = ['setup', 'purgeOld', 'onBookingEdit', 'doGet', 'doPost'];
 const here = new URL('.', import.meta.url).pathname;
 
 mkdirSync(`${here}dist`, { recursive: true });

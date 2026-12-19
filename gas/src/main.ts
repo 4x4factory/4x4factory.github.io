@@ -3,12 +3,15 @@
 // GET  ?action=availability  → 지정 휴무 날짜 목록
 // POST (본문: BookingRequest JSON, Content-Type: text/plain) → 시트에 예약 요청 저장 + 메일 알림
 //
-// 처음 한 번: 편집기에서 setup 실행 (시트 탭·머리글·자동 정리 트리거 생성)
+// 시트 편집 → onBookingEdit: 상태를 '확정'으로 바꾸면 구글 캘린더에 일정 생성, '취소'·'요청'이면 삭제
+//
+// 처음 한 번: 편집기에서 setup 실행 (시트 탭·머리글·자동 정리·캘린더 연동 트리거 생성)
 
 import {
   MIN_FILL_MS,
   RESUBMIT_COOLDOWN_SEC,
   formatPhone,
+  slotHours,
   todayKST,
   validateBooking,
   type AvailabilityResponse,
@@ -35,7 +38,22 @@ const BOOKING_HEADERS = [
   '상세내용',
   '개인정보동의',
   '관리메모',
+  '일정ID',
 ];
+
+/** 예약 시트 열 번호 (1부터) — BOOKING_HEADERS 순서와 같아야 함 */
+const COL = {
+  status: 2,
+  date: 3,
+  slot: 4,
+  name: 5,
+  phone: 6,
+  vehicle: 7,
+  year: 8,
+  service: 9,
+  message: 10,
+  eventId: 13,
+} as const;
 
 // ---------- 웹앱 진입점 ----------
 
@@ -131,6 +149,7 @@ function toRow(b: BookingRequest): string[] {
     safe(b.message),
     `동의 (${now})`,
     '',
+    '',
   ];
 }
 
@@ -170,9 +189,101 @@ function notifyOwner(b: BookingRequest): void {
   });
 }
 
+// ---------- 구글 캘린더 연동 ----------
+
+/**
+ * 예약 시트를 손으로 고칠 때 실행 (설치형 onEdit 트리거, setup이 만듦).
+ * 상태·희망일·희망시간대 열이 바뀐 줄만 캘린더와 맞춥니다.
+ */
+export function onBookingEdit(e?: GoogleAppsScript.Events.SheetsOnEdit): void {
+  if (!e) return;
+  const range = e.range;
+  const sheet = range.getSheet();
+  if (sheet.getName() !== BOOKING_SHEET) return;
+  const firstCol = range.getColumn();
+  const lastCol = firstCol + range.getNumColumns() - 1;
+  if (lastCol < COL.status || firstCol > COL.slot) return;
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10_000);
+  try {
+    const firstRow = Math.max(2, range.getRow());
+    const lastRow = range.getRow() + range.getNumRows() - 1;
+    for (let row = firstRow; row <= lastRow; row++) {
+      try {
+        syncCalendar(sheet, row);
+      } catch (err) {
+        console.error(`calendar sync failed (row ${row})`, err);
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncCalendar(sheet: GoogleAppsScript.Spreadsheet.Sheet, row: number): void {
+  const v = sheet.getRange(row, 1, 1, COL.eventId).getValues()[0] ?? [];
+  const cell = (c: number): unknown => v[c - 1];
+  const status = String(cell(COL.status) ?? '').trim();
+  const eventIdCell = sheet.getRange(row, COL.eventId);
+  const eventId = String(cell(COL.eventId) ?? '').trim();
+  const calendar = CalendarApp.getDefaultCalendar();
+  const existing = eventId ? calendar.getEventById(eventId) : null;
+
+  // 완료: 기록으로 남겨 둠
+  if (status === '완료') return;
+
+  // 요청으로 되돌리거나 취소: 일정 삭제
+  if (status !== '확정') {
+    if (existing) existing.deleteEvent();
+    if (eventId) eventIdCell.setValue('');
+    return;
+  }
+
+  // 확정: 시간 계산
+  const time = eventTime(cell(COL.date), String(cell(COL.slot) ?? ''));
+  if (!time) {
+    // 날짜·시간대를 읽을 수 없으면 관리자가 알 수 있게 표시만 함
+    eventIdCell.setValue('날짜·시간대 확인 필요');
+    return;
+  }
+
+  if (existing) {
+    existing.setTime(time.start, time.end); // 희망일·시간대를 바꾼 경우 일정도 옮김
+    return;
+  }
+
+  const name = String(cell(COL.name) ?? '');
+  const service = String(cell(COL.service) ?? '');
+  const year = String(cell(COL.year) ?? '');
+  const message = String(cell(COL.message) ?? '');
+  const event = calendar.createEvent(`[예약] ${name} · ${service}`, time.start, time.end, {
+    description: [
+      `연락처: ${String(cell(COL.phone) ?? '')}`,
+      `차종: ${String(cell(COL.vehicle) ?? '')}${year ? ` (${year})` : ''}`,
+      `작업: ${service}`,
+      '',
+      message || '(상세 내용 없음)',
+      '',
+      `예약 시트: ${spreadsheet().getUrl()}#gid=${sheet.getSheetId()}&range=A${row}`,
+    ].join('\n'),
+  });
+  eventIdCell.setValue(event.getId());
+}
+
+/** 시트의 희망일(글자 또는 날짜) + 시간대 → 한국 시간 시작·끝 */
+function eventTime(dateCell: unknown, slot: string): { start: Date; end: Date } | null {
+  const date =
+    dateCell instanceof Date ? Utilities.formatDate(dateCell, TZ, 'yyyy-MM-dd') : String(dateCell ?? '').trim();
+  const hours = slotHours(slot.trim());
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !hours) return null;
+  const at = (h: number): Date => new Date(`${date}T${String(h).padStart(2, '0')}:00:00+09:00`);
+  return { start: at(hours[0]), end: at(hours[1]) };
+}
+
 // ---------- 관리용 (편집기에서 실행) ----------
 
-/** 처음 한 번 실행: 탭·머리글·상태 드롭다운·자동 정리 트리거 생성 */
+/** 처음 한 번 실행: 탭·머리글·상태 드롭다운·자동 정리 트리거·캘린더 연동 트리거 생성 (다시 실행해도 안전) */
 export function setup(): void {
   const ss = spreadsheet();
   ss.setSpreadsheetTimeZone(TZ);
@@ -188,23 +299,39 @@ export function setup(): void {
   blocked.getRange(1, 1, 1, 2).setValues([['날짜 (YYYY-MM-DD)', '사유 (선택)']]).setFontWeight('bold');
   blocked.setFrozenRows(1);
 
-  if (!ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === 'purgeOld')) {
+  const triggers = ScriptApp.getProjectTriggers();
+  if (!triggers.some((t) => t.getHandlerFunction() === 'purgeOld')) {
     ScriptApp.newTrigger('purgeOld').timeBased().everyDays(1).atHour(4).create();
   }
+  if (!triggers.some((t) => t.getHandlerFunction() === 'onBookingEdit')) {
+    ScriptApp.newTrigger('onBookingEdit').forSpreadsheet(ss).onEdit().create();
+  }
+  // 캘린더 권한을 여기서 미리 받아 둠 (처음 실행할 때 허용 창이 뜸)
+  CalendarApp.getDefaultCalendar();
 }
 
-/** 개인정보 보유기간이 지난 예약(접수 후 RETENTION_DAYS일) 삭제. 매일 자동 실행 */
+/** 개인정보 보유기간이 지난 예약(접수 후 RETENTION_DAYS일)과 그 캘린더 일정 삭제. 매일 자동 실행 */
 export function purgeOld(): void {
   const sheet = bookingSheet();
   const last = sheet.getLastRow();
   if (last < 2) return;
   const cutoff = Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000;
-  const values = sheet.getRange(2, 1, last - 1, 1).getValues();
+  const values = sheet.getRange(2, 1, last - 1, COL.eventId).getValues();
+  const calendar = CalendarApp.getDefaultCalendar();
   // 아래에서부터 지워야 행 번호가 밀리지 않음
   for (let i = values.length - 1; i >= 0; i--) {
     const v = values[i]?.[0];
     const t = v instanceof Date ? v.getTime() : Date.parse(String(v).replace(' ', 'T') + '+09:00');
-    if (!Number.isNaN(t) && t < cutoff) sheet.deleteRow(i + 2);
+    if (Number.isNaN(t) || t >= cutoff) continue;
+    const eventId = String(values[i]?.[COL.eventId - 1] ?? '').trim();
+    if (eventId) {
+      try {
+        calendar.getEventById(eventId)?.deleteEvent();
+      } catch (err) {
+        console.error('event delete failed', err);
+      }
+    }
+    sheet.deleteRow(i + 2);
   }
 }
 

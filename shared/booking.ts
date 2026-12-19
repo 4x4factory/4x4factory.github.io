@@ -100,6 +100,19 @@ export function weekdayOf(isoDate: string): number {
   return new Date(`${isoDate}T00:00:00Z`).getUTCDay();
 }
 
+/** 시간대 → 시작·끝 시각 (캘린더 일정용, 24시간제) */
+const SLOT_HOURS: Readonly<Record<TimeSlot, readonly [number, number]>> = {
+  '오전 (9–12시)': [9, 12],
+  '오후 (13–16시)': [13, 16],
+  '늦은 오후 (16–18시)': [16, 18],
+};
+
+/** 시간대 이름(예전 이름 포함)으로 시작·끝 시각을 찾음. 모르는 이름이면 null */
+export function slotHours(slot: string): readonly [number, number] | null {
+  const name = LEGACY_TIME_SLOTS[slot] ?? slot;
+  return includes(TIME_SLOTS, name) ? SLOT_HOURS[name] : null;
+}
+
 /** 그 날짜에 고를 수 있는 시간대 */
 export function timeSlotsFor(isoDate: string): readonly TimeSlot[] {
   return weekdayOf(isoDate) === 6 ? SATURDAY_TIME_SLOTS : TIME_SLOTS;
