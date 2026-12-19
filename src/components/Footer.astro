@@ -1,9 +1,11 @@
 ---
 import { shop, telHref } from '../data/shop';
+import Contour from './Contour.astro';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
+  <Contour edge="top" fill="var(--c-bg)" line="var(--c-on-dark-accent)" />
   <div class="container footer__inner">
     <div>
       <p class="footer__name">{shop.name} <span>{shop.nameEn}</span></p>
@@ -26,10 +28,11 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
+    position: relative;
     background: var(--c-dark);
-    color: #b9bbc0;
+    color: var(--c-on-dark-muted);
     font-size: var(--fs-sm);
-    padding-block: var(--sp-12) var(--sp-8);
+    padding-block: calc(clamp(48px, 7vw, 104px) + var(--sp-8)) var(--sp-8);
   }
   .footer__inner {
     display: flex;
@@ -48,14 +51,14 @@ const year = new Date().getFullYear();
     white-space: nowrap;
   }
   .footer__name {
-    color: #fff;
-    font-weight: 800;
+    color: var(--c-on-dark);
+    font-weight: 700;
     font-size: var(--fs-lg);
     margin-bottom: var(--sp-2);
   }
   .footer__name span {
-    color: var(--c-accent);
-    font-weight: 600;
+    color: var(--c-on-dark-accent);
+    font-weight: 400;
     font-size: var(--fs-sm);
     margin-left: var(--sp-1);
   }
@@ -67,12 +70,12 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
   .footer a:hover {
-    color: #fff;
+    color: var(--c-on-dark);
   }
   .footer__copy {
     margin-top: var(--sp-8);
     padding-top: var(--sp-6);
-    border-top: 1px solid rgb(255 255 255 / 0.08);
-    color: #8a8d94;
+    border-top: 1px solid rgb(212 184 149 / 0.2);
+    color: var(--c-on-dark-muted);
   }
 </style>

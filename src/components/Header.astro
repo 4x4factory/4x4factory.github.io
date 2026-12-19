@@ -30,8 +30,8 @@ const links = [
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: rgb(255 255 255 / 0.9);
-    backdrop-filter: saturate(180%) blur(12px);
+    background: rgb(232 220 199 / 0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--c-border);
   }
   .header__inner {
@@ -45,7 +45,7 @@ const links = [
     align-items: center;
     gap: var(--sp-2);
     text-decoration: none;
-    font-weight: 800;
+    font-weight: 700;
     font-size: var(--fs-lg);
   }
   .logo__img {
@@ -64,8 +64,9 @@ const links = [
   }
   .nav a:not(.btn) {
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--c-text-muted);
+    transition: color var(--dur) var(--ease);
   }
   .nav a:not(.btn):hover {
     color: var(--c-text);

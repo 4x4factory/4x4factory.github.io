@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Contour from '../components/Contour.astro';
 import { shop, telHref } from '../data/shop';
 import { shopPhotos, workPhotos } from '../data/photos';
 
@@ -33,10 +35,11 @@ const heroPhoto = shopPhotos[0];
       </h1>
       <p class="hero__lead">{shop.description}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href={telHref}>📞 {shop.phone}</a>
+        <a class="btn btn--primary" href={telHref}><Icon name="phone" />{shop.phone}</a>
         <a class="btn btn--ghost" href="/booking/">예약 요청</a>
       </div>
     </div>
+    <Contour fill="var(--c-oat)" line="var(--c-on-dark-accent)" />
   </section>
 
   <div class="notice" role="note">
@@ -48,13 +51,11 @@ const heroPhoto = shopPhotos[0];
 
   <section id="services" class="section">
     <div class="container">
-      <p class="eyebrow">Services</p>
       <h2 class="section-title">정비 & 튜닝</h2>
       <ul class="cards">
         {
-          shop.services.map((s, i) => (
+          shop.services.map((s) => (
             <li class="card">
-              <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="card__title">{s.title}</h3>
               <p class="card__desc">{s.description}</p>
             </li>
@@ -69,11 +70,11 @@ const heroPhoto = shopPhotos[0];
       <section id="works" class="section">
         <div class="container">
           <div class="works__head">
-            <div>
-              <p class="eyebrow">Works</p>
-              <h2 class="section-title">작업 사례</h2>
-            </div>
-            <a class="more-link" href="/gallery/">전체 보기 →</a>
+            <h2 class="section-title">작업 사례</h2>
+            <a class="link-more" href="/gallery/">
+              작업 사례 전체 보기
+              <Icon name="arrow-right" />
+            </a>
           </div>
           <ul class="works">
             {previewPhotos.map((p) => (
@@ -92,7 +93,6 @@ const heroPhoto = shopPhotos[0];
   <section id="hours" class="section section--muted">
     <div class="container split">
       <div>
-        <p class="eyebrow">Hours</p>
         <h2 class="section-title">영업시간</h2>
         <p class="muted">영업시간과 휴무는 작업 일정에 따라 바뀔 수 있습니다.</p>
       </div>
@@ -112,14 +112,16 @@ const heroPhoto = shopPhotos[0];
   <section id="location" class="section">
     <div class="container split">
       <div>
-        <p class="eyebrow">Location</p>
         <h2 class="section-title">오시는 길</h2>
         <p class="address">{shop.address}</p>
         <div class="map-links">
           <a class="btn btn--primary" href={shop.naverMap} target="_blank" rel="noopener">네이버 지도</a>
           <a class="btn map-links__alt" href={shop.kakaoMap} target="_blank" rel="noopener">카카오맵</a>
         </div>
-        <a class="more-link" href="/location/">지도·영업시간 자세히 보기 →</a>
+        <a class="link-more more-link" href="/location/">
+          지도·영업시간 자세히 보기
+          <Icon name="arrow-right" />
+        </a>
       </div>
       <div class="contact">
         <p class="muted">예약·상담</p>
@@ -132,16 +134,16 @@ const heroPhoto = shopPhotos[0];
 
 <style>
   .hero {
-    background:
-      radial-gradient(1200px 400px at 85% -10%, rgb(224 138 30 / 0.22), transparent 60%),
-      var(--c-dark);
-    color: #fff;
-    padding-block: var(--sp-24);
-  }
-  .hero--photo {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgb(198 107 61 / 0.25), transparent 60%),
+      var(--c-dark);
+    color: var(--c-on-dark);
+    padding-block: var(--sp-24) calc(var(--sp-24) + clamp(48px, 7vw, 104px) / 2);
+  }
+  .hero--photo {
     background: var(--c-dark);
   }
   .hero__bg {
@@ -161,21 +163,21 @@ const heroPhoto = shopPhotos[0];
     z-index: -1;
     background: linear-gradient(
       90deg,
-      rgb(23 24 26 / 0.94) 0%,
-      rgb(23 24 26 / 0.82) 45%,
-      rgb(23 24 26 / 0.35) 100%
+      rgb(46 51 35 / 0.95) 0%,
+      rgb(46 51 35 / 0.9) 45%,
+      rgb(46 51 35 / 0.35) 100%
     );
   }
   .hero__title {
     font-size: var(--fs-3xl);
-    font-weight: 800;
+    font-weight: 700;
     margin-top: var(--sp-4);
   }
   .hero__lead {
     max-width: 36rem;
     margin-top: var(--sp-6);
     font-size: var(--fs-lg);
-    color: #c9cbd0;
+    color: var(--c-on-dark-muted);
   }
   .hero__actions {
     display: flex;
@@ -184,12 +186,11 @@ const heroPhoto = shopPhotos[0];
     margin-top: var(--sp-8);
   }
   .hero .eyebrow {
-    color: var(--c-accent);
+    color: var(--c-on-dark-accent);
   }
 
   .notice {
-    background: var(--c-accent-soft);
-    border-bottom: 1px solid #f3dcbc;
+    background: var(--c-oat);
     font-size: var(--fs-sm);
   }
   .notice__inner {
@@ -199,7 +200,7 @@ const heroPhoto = shopPhotos[0];
     padding-block: var(--sp-4);
   }
   .notice strong {
-    color: var(--c-accent-strong);
+    color: var(--c-text);
   }
 
   .cards {
@@ -214,21 +215,17 @@ const heroPhoto = shopPhotos[0];
     padding: var(--sp-6);
     border: 1px solid var(--c-border);
     border-radius: var(--radius);
-    background: #fff;
-    transition: box-shadow 0.2s, transform 0.2s;
+    background: var(--c-surface);
+    transition:
+      box-shadow var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
   }
   .card:hover {
     box-shadow: var(--shadow);
     transform: translateY(-2px);
   }
-  .card__num {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--c-accent-strong);
-  }
   .card__title {
     font-size: var(--fs-lg);
-    margin-top: var(--sp-2);
   }
   .card__desc {
     margin-top: var(--sp-2);
@@ -241,9 +238,6 @@ const heroPhoto = shopPhotos[0];
     align-items: end;
     justify-content: space-between;
     gap: var(--sp-4);
-  }
-  .works__head .more-link {
-    margin-top: 0;
   }
   .works {
     list-style: none;
@@ -264,7 +258,7 @@ const heroPhoto = shopPhotos[0];
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.25s;
+    transition: transform var(--dur) var(--ease);
   }
   .works a:hover :global(img) {
     transform: scale(1.04);
@@ -289,7 +283,7 @@ const heroPhoto = shopPhotos[0];
 
   .hours {
     margin: 0;
-    background: #fff;
+    background: var(--c-bg);
     border: 1px solid var(--c-border);
     border-radius: var(--radius);
     padding: var(--sp-2) var(--sp-6);
@@ -322,14 +316,7 @@ const heroPhoto = shopPhotos[0];
     margin-top: var(--sp-6);
   }
   .more-link {
-    display: inline-block;
     margin-top: var(--sp-4);
-    font-weight: 600;
-    color: var(--c-accent-strong);
-    text-decoration: none;
-  }
-  .more-link:hover {
-    text-decoration: underline;
   }
   .map-links__alt {
     background: var(--c-surface);
@@ -349,17 +336,17 @@ const heroPhoto = shopPhotos[0];
     display: block;
     margin-top: var(--sp-2);
     font-size: var(--fs-2xl);
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 767px) {
     .hero--photo::before {
-      background: linear-gradient(180deg, rgb(23 24 26 / 0.7) 0%, rgb(23 24 26 / 0.88) 55%, rgb(23 24 26 / 0.94) 100%);
+      background: linear-gradient(180deg, rgb(46 51 35 / 0.7) 0%, rgb(46 51 35 / 0.88) 55%, rgb(46 51 35 / 0.94) 100%);
     }
     .hero {
-      padding-block: var(--sp-16);
+      padding-block: var(--sp-16) calc(var(--sp-16) + 24px);
     }
     .split {
       grid-template-columns: 1fr;

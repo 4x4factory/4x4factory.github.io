@@ -13,27 +13,47 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: var(--fs-base);
   line-height: 1.65;
   color: var(--c-text);
   background: var(--c-bg);
   word-break: keep-all;
-  /* Pretendard는 숫자 사이 x를 ×로 바꿈 (합자 기능) → '4x4'가 '4×4'로 보이지 않게 끔 */
+  /* 글꼴의 합자 기능이 '4x4'를 '4×4'로 바꾸지 않게 끔 */
   font-variant-ligatures: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 2–3% 종이 질감 (SVG feTurbulence). 클릭·스크롤에 영향 없음 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 700;
   margin: 0;
 }
 
 p {
   margin: 0;
+}
+
+/* 버튼·입력칸은 기본으로 글꼴을 물려받지 않음 */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 a {
@@ -50,7 +70,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--c-accent-hover);
+  outline: 3px solid var(--c-moss);
   outline-offset: 2px;
 }
 
@@ -79,7 +99,7 @@ img {
 
 .section-title {
   font-size: var(--fs-2xl);
-  font-weight: 800;
+  font-weight: 700;
   margin-top: var(--sp-2);
 }
 
@@ -96,11 +116,14 @@ img {
   font-size: var(--fs-base);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .btn--primary {
-  background: var(--c-accent);
+  background: var(--c-accent-strong);
   color: var(--c-on-accent);
 }
 
@@ -113,7 +136,7 @@ img {
 }
 
 .btn--ghost:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(232 220 199 / 0.12);
 }
 
 .visually-hidden {
@@ -123,6 +146,37 @@ img {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* 아이콘 (src/components/Icon.astro) */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 700;
+  color: var(--c-accent-strong);
+  text-decoration: none;
+}
+.link-more .icon {
+  transition: translate var(--dur) var(--ease);
+}
+.link-more:hover .icon {
+  translate: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 767px) {

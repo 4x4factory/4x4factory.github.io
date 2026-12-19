@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { shop, telHref } from '../data/shop';
 import { BOOKING_API_URL } from '../data/booking-config';
 import { LIMITS, SERVICE_TYPES, TIME_SLOTS, VEHICLES } from '../../shared/booking';
@@ -10,7 +11,6 @@ const enabled = BOOKING_API_URL !== '';
 <BaseLayout title="예약 요청" description={`${shop.name} 정비·튜닝 예약 요청. 접수 후 전화로 일정을 확정해 드립니다.`}>
   <section class="page-head">
     <div class="container narrow">
-      <p class="eyebrow">Booking</p>
       <h1 class="section-title">예약 요청</h1>
       <p class="lead">
         원하시는 날짜와 작업을 남겨 주시면 확인 후 <strong>전화나 문자로 일정을 확정</strong>해 드립니다.
@@ -26,7 +26,7 @@ const enabled = BOOKING_API_URL !== '';
           <div class="panel">
             <h2>홈페이지 예약은 준비 중입니다</h2>
             <p>지금은 전화로 예약해 주세요.</p>
-            <a class="btn btn--primary" href={telHref}>📞 {shop.phone}</a>
+            <a class="btn btn--primary" href={telHref}><Icon name="phone" />{shop.phone}</a>
           </div>
         )
       }
@@ -176,7 +176,7 @@ const enabled = BOOKING_API_URL !== '';
             </form>
 
             <div class="panel done" data-done hidden>
-              <div class="done__icon" aria-hidden="true">✓</div>
+              <div class="done__icon" aria-hidden="true"><Icon name="check" /></div>
               <h2>예약 요청이 접수됐습니다</h2>
               <p>확인 후 전화나 문자로 일정을 확정해 드릴게요.</p>
               <a class="btn btn--primary" href="/">홈으로</a>
@@ -250,23 +250,25 @@ const enabled = BOOKING_API_URL !== '';
     font: inherit;
     color: inherit;
     padding: var(--sp-3) var(--sp-4);
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-strong);
     border-radius: var(--radius-sm);
-    background: #fff;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    background: var(--c-surface);
+    transition:
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
   }
   input:not([type='radio'], [type='checkbox']):focus,
   textarea:focus {
     outline: none;
-    border-color: var(--c-accent-hover);
-    box-shadow: 0 0 0 3px var(--c-accent-soft);
+    border-color: var(--c-moss);
+    box-shadow: 0 0 0 3px rgb(96 108 56 / 0.3);
   }
   textarea {
     resize: vertical;
   }
   .field--invalid input,
   .field--invalid textarea {
-    border-color: #d14343;
+    border-color: var(--c-error);
   }
 
   .chips {
@@ -295,30 +297,33 @@ const enabled = BOOKING_API_URL !== '';
     align-items: center;
     min-height: 44px;
     padding: 0 var(--sp-4);
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-strong);
     border-radius: 999px;
-    background: #fff;
-    font-weight: 600;
+    background: var(--c-surface);
+    font-weight: 700;
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    transition:
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
   }
   .chips :global(.chip:hover span) {
-    border-color: #c9c8c3;
+    background: var(--c-oat);
   }
   .chips :global(.chip input:checked + span) {
     background: var(--c-dark);
     border-color: var(--c-dark);
-    color: #fff;
+    color: var(--c-on-dark);
   }
   .chips :global(.chip input:disabled + span) {
     color: var(--c-text-muted);
-    background: var(--c-surface);
+    background: var(--c-bg);
     border-style: dashed;
     text-decoration: line-through;
     cursor: not-allowed;
   }
   .chips :global(.chip input:focus-visible + span) {
-    outline: 3px solid var(--c-accent-hover);
+    outline: 3px solid var(--c-moss);
     outline-offset: 2px;
   }
   .chips :global(.chip--date span) {
@@ -335,10 +340,10 @@ const enabled = BOOKING_API_URL !== '';
     color: var(--c-text-muted);
   }
   .chips :global(.chip--sat small) {
-    color: #2f6fd6;
+    color: var(--c-moss-text);
   }
   .chips :global(.chip--date input:checked + span small) {
-    color: var(--c-accent);
+    color: var(--c-on-dark-accent);
   }
   .chips :global(.chip--date b) {
     font-size: var(--fs-lg);
@@ -350,7 +355,7 @@ const enabled = BOOKING_API_URL !== '';
   }
 
   .consent details {
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-strong);
     border-radius: var(--radius-sm);
     padding: var(--sp-3) var(--sp-4);
     font-size: var(--fs-sm);
@@ -387,11 +392,11 @@ const enabled = BOOKING_API_URL !== '';
   .check input {
     width: 20px;
     height: 20px;
-    accent-color: var(--c-accent);
+    accent-color: var(--c-accent-strong);
   }
 
   .error {
-    color: #c4383a;
+    color: var(--c-error);
     font-size: var(--fs-sm);
     min-height: 0;
   }
@@ -415,7 +420,7 @@ const enabled = BOOKING_API_URL !== '';
     cursor: wait;
   }
   .status {
-    color: #c4383a;
+    color: var(--c-error);
     text-align: center;
     font-weight: 600;
   }
@@ -445,10 +450,12 @@ const enabled = BOOKING_API_URL !== '';
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: var(--c-accent);
+    background: var(--c-accent-strong);
     color: var(--c-on-accent);
-    font-size: 28px;
-    font-weight: 800;
+  }
+  .done__icon :global(.icon) {
+    width: 28px;
+    height: 28px;
   }
 
   @media (max-width: 767px) {

@@ -1,0 +1,76 @@
+---
+/**
+ * 시그니처: 지형도 등고선 가장자리.
+ * 어두운 면(히어로·푸터)과 밝은 면이 만나는 곳을 직선 대신 땅의 윤곽선으로 나누고,
+ * 그 위로 등고선 두 줄이 천천히 숨 쉬듯 움직입니다.
+ * - edge: 'bottom' = 위 섹션 아래쪽에 붙음 (fill = 다음 섹션 색), 'top' = 섹션 위쪽에 붙음 (fill = 이 섹션 색)
+ */
+interface Props {
+  edge?: 'bottom' | 'top';
+  fill: string;
+  line: string;
+}
+const { edge = 'bottom', fill, line } = Astro.props;
+---
+
+<svg
+  class:list={['contour', `contour--${edge}`]}
+  viewBox="0 0 1440 120"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+  style={`--contour-fill:${fill};--contour-line:${line}`}
+>
+  <g class="contour__lines" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke">
+    <path
+      class="contour__line contour__line--1"
+      d="M0 40 C 150 12, 310 66, 470 44 S 790 2, 970 34 S 1290 70, 1440 26"
+      vector-effect="non-scaling-stroke"></path>
+    <path
+      class="contour__line contour__line--2"
+      d="M0 18 C 170 -4, 330 40, 500 22 S 820 -10, 990 12 S 1300 44, 1440 6"
+      vector-effect="non-scaling-stroke"></path>
+  </g>
+  <path class="contour__land" d="M0 66 C 160 34, 300 96, 480 72 S 800 24, 980 60 S 1300 100, 1440 52 L 1440 121 L 0 121 Z"
+  ></path>
+</svg>
+
+<style>
+  .contour {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: clamp(48px, 7vw, 104px);
+    pointer-events: none;
+  }
+  .contour--bottom {
+    bottom: -1px;
+  }
+  .contour--top {
+    top: -1px;
+    rotate: 180deg;
+    scale: -1 1;
+  }
+  .contour__land {
+    fill: var(--contour-fill);
+  }
+  .contour__line {
+    stroke: var(--contour-line);
+    animation: contour-breathe 7s var(--ease) infinite alternate;
+  }
+  .contour__line--1 {
+    opacity: 0.55;
+  }
+  .contour__line--2 {
+    opacity: 0.3;
+    animation-delay: -3.5s;
+  }
+  @keyframes contour-breathe {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -6px;
+    }
+  }
+</style>

@@ -1,26 +1,44 @@
+/*
+ * 디자인 방향: Organic (.claude/skills/frontend-design/SKILL.md)
+ * 흙·모래·이끼 색, 휴머니스트 세리프(고운바탕), 16–32px 둥근 모서리, 2–3% 종이 질감.
+ * 시그니처: 지형도 등고선 가장자리 (src/components/Contour.astro)
+ * 대비 수치는 모래색(#E8DCC7) 배경 기준. 이 범위 밖의 색(순백·순흑·차가운 회색·크림)은 쓰지 않음.
+ */
 :root {
-  /* color */
-  --c-bg: #ffffff;
-  --c-surface: #f6f6f4;
-  --c-border: #e6e5e1;
-  --c-text: #1c1d1f;
-  --c-text-muted: #5f6166;
-  --c-accent: #e08a1e; /* 면·밑줄·어두운 배경 위 글자. 흰 배경 위 글자로는 쓰지 말 것 (대비 2.7:1) */
-  --c-accent-hover: #c2730f; /* 주황 버튼 hover, 포커스 테두리 (흰 배경 대비 3.6:1) */
-  --c-accent-strong: #9c5a08; /* 밝은 배경 위 주황 글자 (흰 배경 대비 5.4:1) */
-  --c-on-accent: #17181a; /* 주황 면 위 글자 (대비 6.6:1) */
-  --c-accent-soft: #fdf3e6;
-  --c-dark: #17181a;
+  /* surface */
+  --c-bg: #e8dcc7; /* sand */
+  --c-surface: #e0d0b5; /* sand와 oat 사이: 회색 대신 쓰는 한 단계 진한 면 */
+  --c-oat: #d4b895; /* oat: 공지 띠 같은 강조 면. 이 위에는 본문색(--c-text)만 */
+  --c-border: #cdb99a; /* 장식용 선 */
+  --c-border-strong: #7e6a52; /* 입력칸 테두리 (배경 대비 3:1 이상) */
+
+  /* text */
+  --c-text: #2b2620; /* 짙은 흙색 (11.1:1) */
+  --c-text-muted: #5a4c3c; /* 6.1:1, surface 위 5.5:1 */
+
+  /* accent */
+  --c-accent: #c66b3d; /* terracotta: 선·도형 전용. 글자로 쓰지 말 것 (2.8:1) */
+  --c-accent-strong: #8e431f; /* 짙은 테라코타: 글자, 주 버튼 면 (5.2:1) */
+  --c-accent-hover: #763618; /* 주 버튼 hover (모래색 글자 6.7:1) */
+  --c-on-accent: #e8dcc7; /* 주 버튼 글자 */
+  --c-moss: #606c38; /* 포커스 테두리 (4.2:1) */
+  --c-moss-text: #4a5429; /* 링크·토요일 표시 (6.0:1) */
+  --c-error: #9e2f1c; /* 5.4:1 */
+
+  /* dark (히어로·푸터·강조 패널) */
+  --c-dark: #2e3323; /* 짙은 이끼색 */
+  --c-on-dark: #e8dcc7; /* 9.6:1 */
+  --c-on-dark-muted: #d4b895; /* 6.9:1 */
+  --c-on-dark-accent: #cc9a45; /* 황토색 5.1:1 */
 
   /* type */
-  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
-    'Noto Sans KR', sans-serif;
+  --font-serif: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', 'Nanum Myeongjo', serif;
   --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: 1.125rem;
-  --fs-xl: 1.375rem;
-  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --fs-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.1875rem;
+  --fs-xl: 1.4375rem;
+  --fs-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  --fs-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
 
   /* space */
   --sp-1: 0.25rem;
@@ -34,9 +52,13 @@
   --sp-24: 6rem;
 
   /* shape */
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+  --radius: 28px;
+  --radius-sm: 16px;
+  --shadow: 0 10px 30px rgb(58 46 36 / 0.14);
+
+  /* motion: 300–500ms 부드럽게 */
+  --ease: cubic-bezier(0.33, 0.1, 0.25, 1);
+  --dur: 0.4s;
 
   --container: 1120px;
   --header-h: 64px;

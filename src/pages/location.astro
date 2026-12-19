@@ -13,7 +13,6 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
 <BaseLayout title="오시는 길" description={`${shop.name} 오시는 길: ${shop.address}. 방문 전 ${shop.phone}로 전화 확인 부탁드립니다.`}>
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">Location</p>
       <h1 class="section-title">오시는 길</h1>
       <div class="address-row">
         <p class="address">{shop.address}</p>
@@ -134,16 +133,18 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   .copy-btn {
     min-height: 36px;
     padding: 0 var(--sp-4);
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-strong);
     border-radius: 999px;
-    background: #fff;
+    background: var(--c-surface);
+    color: inherit;
     font: inherit;
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color var(--dur) var(--ease);
   }
   .copy-btn:hover {
-    border-color: var(--c-text-muted);
+    background: var(--c-oat);
   }
   .copy-status {
     min-height: 1.65em;
@@ -153,8 +154,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
   }
 
   .notice {
-    background: var(--c-accent-soft);
-    border-block: 1px solid #f3dcbc;
+    background: var(--c-oat);
     font-size: var(--fs-sm);
   }
   .notice__inner {
@@ -164,7 +164,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     padding-block: var(--sp-4);
   }
   .notice strong {
-    color: var(--c-accent-strong);
+    color: var(--c-text);
   }
 
   .storefront {
@@ -214,27 +214,27 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     padding: var(--sp-6);
     border: 1px solid var(--c-border);
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--c-surface);
   }
   .panel__title {
     font-size: var(--fs-lg);
-    font-weight: 800;
+    font-weight: 700;
     margin-bottom: var(--sp-4);
   }
   .panel--dark {
     background: var(--c-dark);
     border-color: var(--c-dark);
-    color: #fff;
+    color: var(--c-on-dark);
   }
   .panel__label {
-    color: #b9bbc0;
+    color: var(--c-on-dark-muted);
     font-size: var(--fs-sm);
   }
   .phone {
     display: block;
     margin-top: var(--sp-1);
     font-size: var(--fs-2xl);
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     font-variant-numeric: tabular-nums;
   }
@@ -248,10 +248,11 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.addre
     gap: var(--sp-3);
   }
   .btn--soft {
-    background: var(--c-surface);
+    background: var(--c-bg);
+    border-color: var(--c-border);
   }
   .btn--soft:hover {
-    background: var(--c-border);
+    background: var(--c-oat);
   }
   .hint {
     margin-top: var(--sp-4);
