@@ -1,6 +1,6 @@
 # 포바이포팩토리 홈페이지 계획 & 할 일
 
-> 목표: 지금 쇼츠 앱 심사용 문서만 있는 `4x4factory.github.io`를
+> 목표: 지금 쇼츠 앱 심사용 문서만 있는 `4x4factory.co.kr`를
 > **포바이포팩토리(랭글러·4WD 정비/튜닝 전문샵) 공식 홈페이지**로 키우고, **예약 기능**을 붙인다.
 >
 > 확정된 방향
@@ -119,7 +119,7 @@ GAS 웹앱 doPost
 - [ ] 사업자 정보(상호, 대표자, 사업자등록번호) — 푸터 표기용
 - [ ] 인스타그램 주소, (있으면) 카카오톡 채널 링크
 - [ ] 예약 알림 받을 Gmail 계정
-- [ ] (선택) 도메인 구입 — 예: `4x4factory.co.kr`
+- [x] (선택) 도메인 구입 — `4x4factory.co.kr` (후이즈, GitHub Pages 연결·HTTPS 완료)
 
 ### Phase 1 — 프로젝트 세팅 & 배포 파이프라인
 - [x] Astro + TypeScript(strict) 프로젝트 생성
@@ -127,8 +127,8 @@ GAS 웹앱 doPost
 - [x] 기존 `index.html` 내용을 `src/pages/shorts/index.astro`로 옮김
 - [x] `.github/workflows/deploy.yml` 작성 (Astro 빌드 → Pages 배포)
 - [x] 로컬 빌드 결과(`dist/`)에 `privacy.html`, `terms.html`, 인증 파일이 **같은 경로**로 있는지 확인
-- [ ] GitHub 저장소 Settings → Pages → Source를 **GitHub Actions**로 변경 (확인 후에!)
-- [ ] 배포 후 `https://4x4factory.github.io/privacy.html`, `/terms.html`, 인증 파일 주소가 그대로 열리는지 확인
+- [x] GitHub 저장소 Settings → Pages → Source를 **GitHub Actions**로 변경 (확인 후에!)
+- [x] 배포 후 `https://4x4factory.co.kr/privacy.html`, `/terms.html`, 인증 파일 주소가 그대로 열리는지 확인
 
 ### Phase 2 — 디자인 시스템 & 공통 레이아웃
 - [x] `tokens.css`: 색, 글꼴 크기 단계, 간격, 둥근 모서리, 그림자
@@ -163,7 +163,7 @@ GAS 웹앱 doPost
 - [x] `policy/privacy.astro`: 샵 예약용 개인정보처리방침 (수집 항목, 목적, 보유기간 예: 처리 후 1년, 파기 방법, 문의처)
 
 **테스트**
-- [ ] 휴대폰에서 실제 제출 → 시트 기록 → 메일 수신 확인
+- [x] 휴대폰에서 실제 제출 → 시트 기록 → 메일 수신 확인
 - [ ] 잘못된 입력·중복 제출·네트워크 오류 시 동작 확인
 
 ### Phase 5 — 오픈 & 검색 노출
