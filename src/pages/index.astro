@@ -2,13 +2,29 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { shop, telHref } from '../data/shop';
-import { workPhotos } from '../data/photos';
+import { shopPhotos, workPhotos } from '../data/photos';
 
 const previewPhotos = workPhotos.slice(0, 6);
+// 히어로 배경: 매장 외관 사진 (없으면 어두운 배경만)
+const heroPhoto = shopPhotos[0];
 ---
 
 <BaseLayout>
-  <section class="hero">
+  <section class={heroPhoto ? 'hero hero--photo' : 'hero'}>
+    {
+      heroPhoto && (
+        <Image
+          class="hero__bg"
+          src={heroPhoto.image}
+          alt=""
+          width={1920}
+          widths={[640, 1280, 1920]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
     <div class="container hero__inner">
       <p class="eyebrow">{shop.nameEn}</p>
       <h1 class="hero__title">
@@ -121,6 +137,34 @@ const previewPhotos = workPhotos.slice(0, 6);
       var(--c-dark);
     color: #fff;
     padding-block: var(--sp-24);
+  }
+  .hero--photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--c-dark);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 15%;
+  }
+  /* 글자가 읽히도록 왼쪽(글자 쪽)은 진하게, 오른쪽은 사진이 보이게 */
+  .hero--photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgb(23 24 26 / 0.94) 0%,
+      rgb(23 24 26 / 0.82) 45%,
+      rgb(23 24 26 / 0.35) 100%
+    );
   }
   .hero__title {
     font-size: var(--fs-3xl);
@@ -311,6 +355,9 @@ const previewPhotos = workPhotos.slice(0, 6);
   }
 
   @media (max-width: 767px) {
+    .hero--photo::before {
+      background: linear-gradient(180deg, rgb(23 24 26 / 0.7) 0%, rgb(23 24 26 / 0.88) 55%, rgb(23 24 26 / 0.94) 100%);
+    }
     .hero {
       padding-block: var(--sp-16);
     }

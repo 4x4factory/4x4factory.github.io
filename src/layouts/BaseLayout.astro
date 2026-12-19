@@ -18,8 +18,8 @@ interface Props {
 const { title, description = shop.description, bare = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${shop.name}` : `${shop.name} – ${shop.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// 임시 브랜드 이미지. 대표 작업 사진이 생기면 1200x630으로 같은 경로에 교체.
-const ogImage = new URL('/images/og.png', Astro.site).toString();
+// 링크 미리보기 이미지 (1200x630, 매장 사진 + 로고). 바꿀 때는 파일 이름도 바꿔야 카톡 등이 새로 가져감
+const ogImage = new URL('/images/og.jpg', Astro.site).toString();
 
 const jsonLd = {
   '@context': 'https://schema.org',

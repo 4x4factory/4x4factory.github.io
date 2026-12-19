@@ -138,7 +138,7 @@ GAS 웹앱 doPost
 - [x] Pretendard 폰트 적용
 - [x] `BaseLayout`: 헤더(로고·메뉴), 푸터(사업자 정보·연락처·정책 링크), 모바일 하단 고정 CTA 바
 - [x] `shop.ts`에 상호·주소·전화·영업시간·서비스 목록 정리 (모든 페이지가 이 데이터를 사용)
-- [x] SEO 공통: `<title>`/`description`, Open Graph 이미지(임시 브랜드 이미지 `public/images/og.png` → 대표 사진 생기면 교체), `AutoRepair` JSON-LD, `sitemap`
+- [x] SEO 공통: `<title>`/`description`, Open Graph 이미지(`public/images/og.jpg`: 매장 사진 + 로고), `AutoRepair` JSON-LD, `sitemap`
 - [x] JSON-LD에 `openingHoursSpecification` 추가
 
 ### Phase 3 — 페이지 제작
@@ -146,6 +146,7 @@ GAS 웹앱 doPost
 - [ ] 서비스: 메뉴별 카드 (설명, 소요시간/가격대 선택)
 - [x] 갤러리 틀: 사진 그리드 + 크게 보기(밀어서 넘기기, 키보드), 인스타 링크. `src/assets/photos/work/`에 사진을 넣으면 갤러리·메인 미리보기·메뉴가 자동으로 켜짐 (사진 없으면 숨김·검색 제외)
 - [x] 작업 사진 넣고 갤러리 확인 + 오시는 길 페이지에 매장 외관 사진
+- [x] 메인 히어로 배경에 매장 외관 사진 (글자 대비 4.9:1 이상 확인)
 - [x] 오시는 길: 주소(경기도 광주시 초월읍 신월길 27), 네이버/카카오 지도 링크 (`/location/`)
 - [ ] 주차 안내 문구 받으면 `shop.ts`의 `parking`에 입력
 - [x] 접근성 코드 점검: 색 대비(주황 버튼 글자를 흰색→차콜, 주황 글자 진하게), 이미지 대체 텍스트, 입력칸 라벨, 제목 구조 (2026-12-19)
