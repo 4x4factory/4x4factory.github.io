@@ -19,6 +19,8 @@ body {
   color: var(--c-text);
   background: var(--c-bg);
   word-break: keep-all;
+  /* Pretendard는 숫자 사이 x를 ×로 바꿈 (합자 기능) → '4x4'가 '4×4'로 보이지 않게 끔 */
+  font-variant-ligatures: none;
   -webkit-font-smoothing: antialiased;
 }
 
