@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { shop } from '../../data/shop';
 
-// TODO: 대표자 이름 확인 후 입력
-const owner = '대표자';
-const updated = '2026년 12월 18일';
+const owner = shop.business.owner;
+const updated = '2026년 12월 19일';
 ---
 
 <BaseLayout title="개인정보처리방침" description={`${shop.name} 홈페이지 개인정보처리방침`}>

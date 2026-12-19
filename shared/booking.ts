@@ -14,9 +14,22 @@ export const SERVICE_TYPES = [
   '기타',
 ] as const;
 
-export const TIME_SLOTS = ['오전 (10–12시)', '오후 (13–16시)', '늦은 오후 (16시 이후)'] as const;
+// 영업시간: 월–금 09–18시, 토 09–12시, 일 휴무 (src/data/shop.ts와 맞출 것)
+export const TIME_SLOTS = ['오전 (9–12시)', '오후 (13–16시)', '늦은 오후 (16–18시)'] as const;
 
-/** 0 = 일요일. 정기 휴무 요일 (TODO: 실제 휴무로 교체) */
+/** 토요일은 12시까지라 오전만 */
+export const SATURDAY_TIME_SLOTS: readonly TimeSlot[] = ['오전 (9–12시)'];
+
+/**
+ * 예전 시간대 이름 → 새 이름. 홈페이지와 Apps Script 중 한쪽만 먼저 바뀌어도 예약이 실패하지 않게 함.
+ * 둘 다 새 버전으로 배포된 뒤에는 지워도 됨.
+ */
+const LEGACY_TIME_SLOTS: Readonly<Record<string, TimeSlot>> = {
+  '오전 (10–12시)': '오전 (9–12시)',
+  '늦은 오후 (16시 이후)': '늦은 오후 (16–18시)',
+};
+
+/** 0 = 일요일. 정기 휴무 요일 */
 export const CLOSED_WEEKDAYS: readonly number[] = [0];
 
 /** 오늘로부터 며칠 뒤까지 예약 요청을 받을지 */
@@ -87,6 +100,11 @@ export function weekdayOf(isoDate: string): number {
   return new Date(`${isoDate}T00:00:00Z`).getUTCDay();
 }
 
+/** 그 날짜에 고를 수 있는 시간대 */
+export function timeSlotsFor(isoDate: string): readonly TimeSlot[] {
+  return weekdayOf(isoDate) === 6 ? SATURDAY_TIME_SLOTS : TIME_SLOTS;
+}
+
 /** 예약 요청 가능한 날짜 목록 (내일부터 BOOKING_WINDOW_DAYS일, 정기 휴무·지정 휴무 제외) */
 export function bookableDates(blocked: readonly string[], now: number = Date.now()): string[] {
   const today = todayKST(now);
@@ -154,8 +172,10 @@ export function validateBooking(
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) e.date = '희망 날짜를 선택해 주세요.';
   else if (!bookableDates(blocked, now).includes(date)) e.date = '선택한 날짜는 예약할 수 없습니다. 다른 날짜를 선택해 주세요.';
 
-  const timeSlot = o['timeSlot'];
+  const rawSlot = o['timeSlot'];
+  const timeSlot = typeof rawSlot === 'string' ? (LEGACY_TIME_SLOTS[rawSlot] ?? rawSlot) : rawSlot;
   if (!includes(TIME_SLOTS, timeSlot)) e.timeSlot = '희망 시간대를 선택해 주세요.';
+  else if (!e.date && !timeSlotsFor(date).includes(timeSlot)) e.timeSlot = '토요일은 오전(9–12시)만 예약할 수 있습니다.';
 
   const serviceType = o['serviceType'];
   if (!includes(SERVICE_TYPES, serviceType)) e.serviceType = '작업 종류를 선택해 주세요.';

@@ -11,6 +11,13 @@ export interface OpeningHours {
   readonly hours: string;
 }
 
+/** 검색엔진용 영업시간 (schema.org OpeningHoursSpecification) */
+export interface OpeningHoursSpec {
+  readonly dayOfWeek: readonly string[];
+  readonly opens: string;
+  readonly closes: string;
+}
+
 export const shop = {
   name: '포바이포팩토리',
   nameEn: '4x4 Factory',
@@ -19,15 +26,25 @@ export const shop = {
     '경기도 광주시 초월읍의 랭글러·4WD 정비 및 튜닝 전문샵. 정비, 리프트업, 타이어 교체와 휠 밸런스, 오프로드 튜닝까지.',
   phone: '010-6732-8290',
   address: '경기도 광주시 초월읍 신월길 27',
-  instagram: 'https://www.instagram.com/4x4.factory/', // TODO: 정확한 주소 확인
+  instagram: 'https://www.instagram.com/4x4.factory/',
   naverMap: 'https://map.naver.com/p/search/' + encodeURIComponent('경기도 광주시 초월읍 신월길 27'),
   kakaoMap: 'https://map.kakao.com/link/search/' + encodeURIComponent('경기도 광주시 초월읍 신월길 27'),
-  // TODO: 실제 영업시간·휴무로 교체
+  // 영업시간을 바꾸면 아래 hoursSpec과 shared/booking.ts의 예약 시간대도 같이 맞춰 주세요.
   hours: [
-    { days: '월–금', hours: '10:00 – 19:00' },
-    { days: '토', hours: '10:00 – 17:00' },
+    { days: '월–금', hours: '09:00 – 18:00' },
+    { days: '토', hours: '09:00 – 12:00' },
     { days: '일', hours: '휴무' },
   ] satisfies readonly OpeningHours[],
+  hoursSpec: [
+    { dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
+    { dayOfWeek: ['Saturday'], opens: '09:00', closes: '12:00' },
+  ] satisfies readonly OpeningHoursSpec[],
+  /** 사업자 정보 (푸터 표기) */
+  business: {
+    name: '포바이포 팩토리',
+    owner: '전승헌',
+    registrationNumber: '746-08-02148',
+  },
   // TODO: 주차 안내 문구 (예: '매장 앞 2대 주차 가능'). 비워 두면 오시는 길 페이지에 표시하지 않음
   parking: undefined as string | undefined,
   notice: '출장 작업이 잦아 매장이 비는 날이 있습니다. 방문 전 꼭 전화로 확인해 주세요.',

@@ -9,7 +9,11 @@ const year = new Date().getFullYear();
       <p class="footer__name">{shop.name} <span>{shop.nameEn}</span></p>
       <p>{shop.address}</p>
       <p><a href={telHref}>{shop.phone}</a></p>
-      <!-- TODO: 대표자, 사업자등록번호 -->
+      <p class="footer__biz">
+        <span>상호 {shop.business.name}</span>
+        <span>대표 {shop.business.owner}</span>
+        <span>사업자등록번호 {shop.business.registrationNumber}</span>
+      </p>
     </div>
     <nav class="footer__links" aria-label="기타 링크">
       <a href={shop.instagram} target="_blank" rel="noopener">Instagram</a>
@@ -32,6 +36,16 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sp-8);
+  }
+  .footer__biz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-3);
+    margin-top: var(--sp-3);
+    font-size: 0.8125rem;
+  }
+  .footer__biz span {
+    white-space: nowrap;
   }
   .footer__name {
     color: #fff;

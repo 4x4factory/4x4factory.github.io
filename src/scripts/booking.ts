@@ -1,5 +1,6 @@
 import {
   bookableDates,
+  timeSlotsFor,
   normalizePhone,
   validateBooking,
   weekdayOf,
@@ -101,6 +102,20 @@ export async function initBooking(form: HTMLFormElement): Promise<void> {
   const done = $<HTMLElement>(document, '[data-done]');
 
   let blocked: string[] = [];
+
+  // 토요일을 고르면 오전 외 시간대를 막음
+  const slotHint = $<HTMLElement>(form, '[data-slot-hint]');
+  const slotInputs = [...form.querySelectorAll<HTMLInputElement>('input[name="timeSlot"]')];
+  form.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (!(t instanceof HTMLInputElement) || t.name !== 'date') return;
+    const allowed: readonly string[] = timeSlotsFor(t.value);
+    for (const input of slotInputs) {
+      input.disabled = !allowed.includes(input.value);
+      if (input.disabled) input.checked = false;
+    }
+    slotHint.hidden = allowed.length === slotInputs.length;
+  });
 
   const phone = $<HTMLInputElement>(form, 'input[name="phone"]');
   phone.addEventListener('input', () => formatPhoneInput(phone));

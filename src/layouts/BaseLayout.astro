@@ -37,6 +37,12 @@ const jsonLd = {
     addressCountry: 'KR',
   },
   sameAs: [shop.instagram],
+  openingHoursSpecification: shop.hoursSpec.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dayOfWeek,
+    opens: h.opens,
+    closes: h.closes,
+  })),
 };
 ---
 

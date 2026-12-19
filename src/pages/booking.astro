@@ -57,6 +57,7 @@ const enabled = BOOKING_API_URL !== '';
                     </label>
                   ))}
                 </div>
+                <p class="hint" data-slot-hint hidden>토요일은 12시까지라 오전만 예약할 수 있습니다.</p>
                 <p class="error" data-error-for="timeSlot" />
               </fieldset>
 
@@ -308,6 +309,13 @@ const enabled = BOOKING_API_URL !== '';
     background: var(--c-dark);
     border-color: var(--c-dark);
     color: #fff;
+  }
+  .chips :global(.chip input:disabled + span) {
+    color: var(--c-text-muted);
+    background: var(--c-surface);
+    border-style: dashed;
+    text-decoration: line-through;
+    cursor: not-allowed;
   }
   .chips :global(.chip input:focus-visible + span) {
     outline: 3px solid var(--c-accent-hover);
